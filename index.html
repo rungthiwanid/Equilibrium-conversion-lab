@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equilibrium Conversion Lab</title>
+<meta name="description" content="Interactive chart for an adiabatic reactor with A ⇌ B: see how feed temperature and inert dilution move the intersection of the energy balance and the equilibrium-conversion curve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div>
+   <h1>Equilibrium Conversion <span>Lab</span></h1>
+   <p class="sub">The adiabatic reactor outlet sits where the energy-balance line meets the equilibrium curve. Change the feed and watch it move.</p>
+  </div>
+  <div class="rxn">A ⇌ B · adiabatic · ΔC<sub>p</sub> = 0</div>
+ </header>
+
+ <div class="top">
+  <section class="card" aria-labelledby="hc">
+   <h2 id="hc">Feed and reactor</h2>
+   <div class="ctl">
+    <div class="f"><span class="lbl" id="lm">Reaction</span>
+     <div class="seg" role="group" aria-labelledby="lm" id="mode"><button type="button" data-v="exo" aria-pressed="true">Exothermic</button><button type="button" data-v="endo" aria-pressed="false">Endothermic</button></div></div>
+    <div class="f">
+     <div class="row"><label for="t0">Feed temperature</label><span class="val" id="vt0"></span></div>
+     <input type="range" id="t0" min="300" max="600" step="1">
+    </div>
+    <div class="f">
+     <div class="row"><label for="th">Inert : reactant in feed</label><span class="val" id="vth"></span></div>
+     <input type="range" id="th" min="0" max="5" step="0.1">
+     <span class="small" id="vya"></span>
+    </div>
+    <div class="f">
+     <div class="row"><label for="st">Number of beds</label><span class="val" id="vst"></span></div>
+     <input type="range" id="st" min="1" max="4" step="1">
+     <span class="small" id="vstn"></span>
+    </div>
+    <div class="btns">
+     <button type="button" class="btn solid" id="pinb">Pin this case</button>
+     <button type="button" class="btn" id="clrp">Clear pins</button>
+     <button type="button" class="btn" id="reset">Reset</button>
+    </div>
+    <div class="pins" id="pins"></div>
+    <div class="why" id="why"></div>
+   </div>
+  </section>
+
+  <section class="card" aria-labelledby="hg">
+   <div class="row"><h2 id="hg">Conversion vs temperature</h2><span class="small" id="cap"></span></div>
+   <svg id="chart" role="img" aria-label="Equilibrium conversion curve and adiabatic energy-balance line with their intersection"></svg>
+   <div class="tiles" id="tiles"></div>
+  </section>
+ </div>
+
+ <div class="low">
+  <section class="card" aria-labelledby="hi">
+   <h2 id="hi">What to notice</h2>
+   <ul class="ins">
+    <li><b>The equilibrium curve belongs to the reaction.</b> For A ⇌ B it depends only on temperature: K = X<sub>e</sub>/(1 − X<sub>e</sub>). Exothermic: it falls as T rises. Endothermic: it rises.</li>
+    <li><b>The energy-balance line belongs to the feed.</b> X = Σθ<sub>i</sub>C<sub>p,i</sub>(T − T<sub>0</sub>)/(−ΔH). It starts at the feed temperature; its slope grows with the heat capacity of the feed.</li>
+    <li><b>Inerts dilute the feed and soak up heat.</b> More inert → steeper line → the temperature changes less per unit of conversion → higher X<sub>e</sub> for both reaction types.</li>
+    <li><b>Feed temperature is a trade-off.</b> Exothermic: a colder feed gives higher X<sub>e</sub> but a slower rate. Endothermic: a hotter feed gives both.</li>
+    <li><b>Interstage cooling or heating</b> restarts the line at the feed temperature, so several beds climb past the single-bed limit – as in SO<sub>2</sub> converters and catalytic reformers.</li>
+   </ul>
+  </section>
+  <section class="card" aria-labelledby="hm">
+   <div class="row"><h2 id="hm">Missions</h2><span class="small" id="score"></span></div>
+   <div id="missions"></div>
+  </section>
+ </div>
+
+ <p class="note"><b>Model.</b> A ⇌ B in the liquid or gas phase, no change in moles, so pressure and dilution do not move the equilibrium. ΔH<sub>rx</sub> = ∓83.7 kJ/mol (∓20 kcal/mol), C<sub>p,A</sub> = C<sub>p,B</sub> = C<sub>p,I</sub> = 209 J/(mol·K), K = 1 at 452 K (K<sub>298</sub> = 10<sup>5</sup> exothermic, 10<sup>−5</sup> endothermic), van ’t Hoff with constant ΔH. Beds are adiabatic and reach equilibrium; between beds the stream is cooled (or reheated) back to the feed temperature. Values follow a classic textbook example (Fogler, Elements of Chemical Reaction Engineering).</p>
+</div>
+
+<script src="js/model.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

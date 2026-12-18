@@ -1,0 +1,12 @@
+{
+  "name": "equilibrium-conversion-lab",
+  "version": "1.0.0",
+  "description": "Interactive chart of equilibrium conversion and the adiabatic energy balance for A ⇌ B, with feed temperature, inert dilution and interstage cooling.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes serve ."
+  },
+  "engines": { "node": ">=18" }
+}
